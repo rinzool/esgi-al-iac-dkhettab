@@ -39,8 +39,9 @@ response = lambda_client.update_function_configuration(
     Role=ROLE_ARN,
     Handler=common["handler"],
     Runtime=common["runtime"],
+    Timeout=common["timeout"],
 )
-print(f"Lambda {FUNCTION_NAME} mise à jour : runtime {common['runtime']}")
+print(f"Lambda {FUNCTION_NAME} mise à jour : runtime {common['runtime']}, timeout {common['timeout']}s")
 
 lambda_client.tag_resource(
     Resource=response["FunctionArn"],
