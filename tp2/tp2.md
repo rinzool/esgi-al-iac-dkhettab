@@ -90,9 +90,9 @@ Pour pouvoir créer la lambda, il va donc falloir d'abord créer un bucket S3, d
 
 Lancer le code et vérifier sur AWS que les ressources ont bien été créées.
 
-3. Modifier le script pour **uploader le fichier `source_code_paris.zip` sur le bucket** (fichier disponible dans le répo github). Lancer le script et vérifier que le fichier est bien sur le bucket.
-4. Relancer le script une deuxième fois : une erreur apparaît. Modifier le fichier `reponses/reponses.txt` pour expliquer ce qui se passe.
-5. **Modifier le script pour qu'il fonctionne** : l'objectif est qu'il soit idempotent (on peut le relancer autant de fois que voulu, le résultat est toujours le même et il n'y a pas d'erreur)
+3. Relancer le script une deuxième fois : une erreur apparaît. Modifier le fichier `reponses/reponses.txt` pour expliquer ce qui se passe.
+4. **Modifier le script pour qu'il fonctionne** : l'objectif est qu'il soit idempotent (on peut le relancer autant de fois que voulu, le résultat est toujours le même et il n'y a pas d'erreur)
+5. Modifier le script pour **uploader le fichier `source_code_paris.zip` sur le bucket** (fichier disponible dans le répo github). Lancer le script et vérifier que le fichier est bien sur le bucket.
 
 > 💡 Il existe plusieurs façons de savoir si un bucket existe déjà.
 > **Dans `reponses/reponses.txt`, justifier la solution implémentée et décrire les autres solutions envisagées.**
@@ -129,3 +129,34 @@ Seules les informations propres à la région doivent être variabilisées.
 9. **Créer un fichier de configuration pour l'Allemagne** (le code source a été commit sur le repo). Lancer le script, vérifier que la lambda a bien été créée à Francfort. Ne pas essayer de lancer la lambda.
 
 **Partie B terminée - Aller voir l'enseignant à son bureau après avoir bien push votre code pour obtenir la suite**
+
+### Partie C
+
+Dans les parties A et B, nous avons créé un script capable de créer des ressources dans plusieurs régions facilement.
+
+Dans cette partie nous allons créer un nouveau script `update.py` capable de modifier ces ressources si elles existent.
+
+10. Identifier les variables de configuration des ressources créées (exemple : version Python). **Créer un fichier de configuration commun pour stocker ces variables et modifier le fichier `create.py` pour les utiliser**. Le but ici est simplement de variabiliser toute la configuration des ressources, et d'utiliser ces variables dans toutes les régions.
+
+11. **Créer un fichier `update.py`** capable de modifier la configuration des ressources. **Modifier la version de Python en 3.14 et l'appliquer aux deux environnements**. Lancer le script puis aller sur la console web AWS pour confirmer que les deux lambdas sont maintenant en 3.14.
+
+12. Essayer de lancer la lambda à Francfort : normalement, elle devrait échouer pour la même raison qu'au TP1 : à cause du timeout. **Modifier la configuration commune pour définir le timeout à 10s et modifier les deux lambdas via le script**. **Vérifier maintenant que la lambda de Francfort marche et enregistrer un screenshot du résultat sous `reponses/q12.png`**.
+
+13. Regarder le code source des deux lambdas. Actuellement, la lambda calcule l'âge d'un user fixe (`uid42`). On souhaite que les lambdas prennent un argument d'entrée correspondant à un user id, et l'utilisent ensuite pour calculer l'âge. Pour éviter de dupliquer le code : **créer un code source Python unique pour les deux lambdas, modifier les scripts existants pour l'utiliser à la création d'une lambda, et pour modifier le code source d'une lambda**. (Attention, modifier le code source ne suffit pas pour le mettre à jour sur la Lambda !)
+
+14. Après la création et la modification, la dernière étape est de gérer la suppression. **Créer un fichier `delete.py` capable de supprimer toutes les ressources d'une région**.
+
+15. On souhaite que chaque fichier soit idempotent, marche sans erreur et soit verbeux. **Modifier les 3 scripts pour ajouter des logs via `print()` expliquant ce qui est fait** puis **s'assurer que les scripts marchent sans erreur peu importe l'état des ressources sur AWS.**
+
+16. L'un des intérêts de l'infrastructure as code est de pouvoir aussi automatiser les tests de l'infrastructure ! **Créer un fichier `tests.py` qui prend un fichier d'env en argument et qui vérifie :**
+* Que le bucket existe
+* Que le code source est bien présent sur S3
+* Que la lambda existe
+* Que la lambda peut être appelée et renvoie un résultat
+
+Exemple de tests qui marchent/échouent :
+
+![](assets/example_test_ok.png)
+![](assets/example_test_ko.png)
+
+**Partie C terminée - Aller voir l'enseignant à son bureau après avoir bien push votre code pour obtenir la suite**
