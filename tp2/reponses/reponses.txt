@@ -1,1 +1,5 @@
 Q4: botocore.errorfactory.BucketAlreadyOwnedByYou: An error occurred (BucketAlreadyOwnedByYou) when calling the CreateBucket operation: Your previous request to create the named bucket succeeded and you already own it.
+
+On a placé l'appel create_bucket dans un bloc try/except qui intercepte
+l'exception s3.exceptions.BucketAlreadyOwnedByYou. Si le bucket n'existe pas,
+il est créé. Sinon on affiche juste un message disant que le bucket existe déjà 
