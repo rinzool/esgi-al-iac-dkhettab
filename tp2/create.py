@@ -5,9 +5,10 @@ PROFILE = "esgi"
 
 session = boto3.Session(profile_name=PROFILE, region_name=REGION)
 s3 = session.client("s3")
-USERNAME = "dkhettab"
+lambda_client = session.client("lambda")
+USERNAME = "DKhettab"
 
-BUCKET_NAME = f"esgi-paris-al-m2-iac-{USERNAME}-tp2"
+BUCKET_NAME = f"esgi-paris-al-m2-iac-{USERNAME.lower()}-tp2"
 ZIP_FILE = "source_code_paris.zip"
 ZIP_PATH = f"source_code/{ZIP_FILE}"
 TAGS = {
@@ -37,3 +38,13 @@ print(f"Tags appliqués : {TAGS}")
 
 s3.upload_file(ZIP_PATH, BUCKET_NAME, ZIP_FILE)
 print(f"Fichier {ZIP_FILE} uploadé sur s3://{BUCKET_NAME}/{ZIP_FILE}")
+
+lambda_client.create_function(
+    FunctionName=f"EsgiAlM2{USERNAME}Tp2Paris",
+    Role=f"arn:aws:iam::815270442346:role/EsgiAlM2Lambda{USERNAME}Paris",
+    Handler="lambda_function.lambda_handler",
+    Runtime="python3.13",
+    Code={"S3Bucket": BUCKET_NAME, "S3Key": ZIP_FILE},
+    Tags=TAGS,
+)
+print("Lambda créée.")
