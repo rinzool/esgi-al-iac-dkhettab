@@ -1,7 +1,7 @@
 {
     "account_id": "815270442346",
     "username": "DKhettab",
-    "runtime": "python3.13",
+    "runtime": "python3.14",
     "handler": "lambda_function.lambda_handler",
     "tags": {
         "school": "esgi",
