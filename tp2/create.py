@@ -3,6 +3,9 @@ import sys
 
 import boto3
 
+with open("config/common.json") as f:
+    common = json.load(f)
+
 with open(sys.argv[1]) as f:
     config = json.load(f)
 
@@ -13,16 +16,15 @@ PROFILE = "esgi"
 session = boto3.Session(profile_name=PROFILE, region_name=REGION)
 s3 = session.client("s3")
 lambda_client = session.client("lambda")
-USERNAME = "DKhettab"
+USERNAME = common["username"]
+ACCOUNT_ID = common["account_id"]
 
 BUCKET_NAME = f"esgi-{CITY.lower()}-al-m2-iac-{USERNAME.lower()}-tp2"
 ZIP_FILE = f"source_code_{CITY.lower()}.zip"
 ZIP_PATH = f"source_code/{ZIP_FILE}"
-TAGS = {
-    "school": "esgi",
-    "promotion": "al-m2",
-    "user": USERNAME,
-}
+FUNCTION_NAME = f"EsgiAlM2{USERNAME}Tp2{CITY}"
+ROLE_ARN = f"arn:aws:iam::{ACCOUNT_ID}:role/EsgiAlM2Lambda{USERNAME}{CITY}"
+TAGS = {**common["tags"], "user": USERNAME}
 
 try:
     s3.create_bucket(
@@ -48,13 +50,13 @@ print(f"Fichier {ZIP_FILE} uploadé sur s3://{BUCKET_NAME}/{ZIP_FILE}")
 
 try:
     lambda_client.create_function(
-        FunctionName=f"EsgiAlM2{USERNAME}Tp2{CITY}",
-        Role=f"arn:aws:iam::815270442346:role/EsgiAlM2Lambda{USERNAME}{CITY}",
-        Handler="lambda_function.lambda_handler",
-        Runtime="python3.13",
+        FunctionName=FUNCTION_NAME,
+        Role=ROLE_ARN,
+        Handler=common["handler"],
+        Runtime=common["runtime"],
         Code={"S3Bucket": BUCKET_NAME, "S3Key": ZIP_FILE},
         Tags=TAGS,
     )
-    print("Lambda créée.")
+    print(f"Lambda {FUNCTION_NAME} créée.")
 except lambda_client.exceptions.ResourceConflictException:
-    print("Lambda existe déjà, on continue.")
+    print(f"Lambda {FUNCTION_NAME} existe déjà, on continue.")
