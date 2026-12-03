@@ -3,3 +3,9 @@ Q4: botocore.errorfactory.BucketAlreadyOwnedByYou: An error occurred (BucketAlre
 On a placé l'appel create_bucket dans un bloc try/except qui intercepte
 l'exception s3.exceptions.BucketAlreadyOwnedByYou. Si le bucket n'existe pas,
 il est créé. Sinon on affiche juste un message disant que le bucket existe déjà 
+
+Q7: botocore.errorfactory.ResourceConflictException: An error occurred (ResourceConflictException) when calling the CreateFunction operation: Function already exist: EsgiAlM2DKhettabTp2Paris
+
+On a placé l'appel create_function dans un bloc try/except qui intercepte
+l'exception lambda_client.exceptions. Si la lambda n'existe pas, elle est créée. Sinon on affiche 
+juste un message disant que la lambda existe déjà.

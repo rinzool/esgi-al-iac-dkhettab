@@ -39,12 +39,15 @@ print(f"Tags appliqués : {TAGS}")
 s3.upload_file(ZIP_PATH, BUCKET_NAME, ZIP_FILE)
 print(f"Fichier {ZIP_FILE} uploadé sur s3://{BUCKET_NAME}/{ZIP_FILE}")
 
-lambda_client.create_function(
-    FunctionName=f"EsgiAlM2{USERNAME}Tp2Paris",
-    Role=f"arn:aws:iam::815270442346:role/EsgiAlM2Lambda{USERNAME}Paris",
-    Handler="lambda_function.lambda_handler",
-    Runtime="python3.13",
-    Code={"S3Bucket": BUCKET_NAME, "S3Key": ZIP_FILE},
-    Tags=TAGS,
-)
-print("Lambda créée.")
+try:
+    lambda_client.create_function(
+        FunctionName=f"EsgiAlM2{USERNAME}Tp2Paris",
+        Role=f"arn:aws:iam::815270442346:role/EsgiAlM2Lambda{USERNAME}Paris",
+        Handler="lambda_function.lambda_handler",
+        Runtime="python3.13",
+        Code={"S3Bucket": BUCKET_NAME, "S3Key": ZIP_FILE},
+        Tags=TAGS,
+    )
+    print("Lambda créée.")
+except lambda_client.exceptions.ResourceConflictException:
+    print("Lambda existe déjà, on continue.")
