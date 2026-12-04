@@ -1,0 +1,4 @@
+Q6: Le plan affiche la suppression des tags car l'attribut "tags" ne contient
+que les tags déclarés directement sur la ressource, et j'ai supprimé ces blocs.
+Mais les tags réellement appliqués sur AWS sont dans "tags_all", qui fusionne
+les default_tags du provider et les tags de la ressource. Rien ne change sur AWS.

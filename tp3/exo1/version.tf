@@ -14,4 +14,12 @@ terraform {
 provider "aws" {
   region  = "eu-west-3"
   profile = "esgi"
+
+  default_tags {
+    tags = {
+      school    = "esgi"
+      promotion = "al-m2"
+      user      = local.user_name
+    }
+  }
 }

@@ -9,10 +9,4 @@ resource "aws_iam_role" "lambda" {
       Action    = "sts:AssumeRole"
     }]
   })
-
-  tags = {
-    school    = "esgi"
-    promotion = "al-m2"
-    user      = local.user_name
-  }
 }
